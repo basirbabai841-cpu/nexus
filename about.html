@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us - NexusScent</title>
+<link href="templatemo-nexus-style.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+<style>
+.about-text { line-height: 1.8; color: #adb5bd; text-align: center; max-width: 900px; margin: 0 auto; }
+#cart-icon { position: fixed; bottom: 30px; right: 30px; background: #00ffcc; color: #111; width: 60px; height: 60px; border-radius: 50%; display: flex; justify-content: center; align-items: center; cursor: pointer; font-size: 1.5rem; z-index: 9999; box-shadow: 0 0 15px rgba(0,255,204,0.7); }
+#cart-popup { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 9998; justify-content: center; align-items: center; }
+#cart-content { background: #111; color: #fff; padding: 30px; border-radius: 15px; width: 90%; max-width: 500px; max-height: 90%; overflow-y: auto; }
+#cart-content h3 { margin-top: 0; text-align: center; color: #00ffcc; }
+.cart-item { display: flex; justify-content: space-between; margin: 10px 0; align-items: center; }
+.cart-item button { background: #ff4444; color: #fff; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer; }
+.cart-buttons { display: flex; justify-content: space-between; margin-top: 20px; }
+.cart-buttons button { background: #00ffcc; color: #111; border: none; padding: 10px 15px; border-radius: 10px; cursor: pointer; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<nav>
+<div class="nav-container">
+<a href="index.html" class="logo">Nexus<span>Scent</span></a>
+<ul class="nav-links">
+<li><a href="about.html" class="active">About Us</a></li>
+<li><a href="gallery.html">Perfume Gallery</a></li>
+<li><a href="stats.html">Market Stats</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+<div class="nav-bottom">
+<a href="gallery.html" class="cyber-button">Buy Now</a>
+</div>
+</div>
+</nav>
+
+<section style="padding: 100px 0;">
+<div class="features-container">
+<div class="section-header">
+<h2 class="section-title">The Science of Scent</h2>
+</div>
+<div class="about-text">
+<p>At NexusScent, we don't just "mix" perfumes. We use <strong>Generative AI Algorithms</strong> to analyze 10,000+ scent molecules, creating unique formulas that react to your skin chemistry. Based in Pakistan, our mission is to provide 24-hour long-lasting luxury at a fraction of imported brand costs.</p>
+<p>Our AI-generated collection includes fragrances like Cyber-Oud 2.0, Neon Jasmine, and Velocity Musk, each designed to evoke emotions and energy uniquely for every wearer.</p>
+</div>
+</div>
+</section>
+
+<!-- Floating Cart Icon -->
+<div id="cart-icon" onclick="toggleCart()">
+    <i class="fas fa-shopping-cart"></i>
+</div>
+
+<!-- Cart Popup -->
+<div id="cart-popup">
+<div id="cart-content">
+<h3>Your Cart</h3>
+<div id="cart-items"></div>
+<div style="margin-top:15px;font-weight:bold;">Total: Rs. <span id="cart-total">0</span></div>
+<div class="cart-buttons">
+<button onclick="checkout()">Buy Now</button>
+<button onclick="toggleCart()">Close</button>
+</div>
+</div>
+</div>
+
+<footer class="footer">
+<div class="footer-content">
+<div class="social-links" style="margin-bottom: 30px;">
+<a href="https://github.com" target="_blank"><i class="fab fa-github"></i></a>
+<a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+<a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin"></i></a>
+<a href="https://facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+</div>
+<div class="footer-links">
+<a href="#">Privacy Protocol</a> •
+<a href="#">Terms of Service</a> •
+<a href="#">Shipping Policy (PK)</a>
+</div>
+<div class="footer-bottom">
+<p>&copy;   All Rights Reserved.Powered by NexusScent </p>
+</div>
+</div>
+</footer>
+
+<script>
+let cart = JSON.parse(localStorage.getItem('cart')) || [];
+function addToCart(name, price){ let item = cart.find(i=>i.name===name); if(item) item.quantity++; else cart.push({name, price, quantity:1}); localStorage.setItem('cart',JSON.stringify(cart)); renderCart(); toggleCart(true);}
+function removeFromCart(index){ cart.splice(index,1); localStorage.setItem('cart',JSON.stringify(cart)); renderCart();}
+function renderCart(){ const cartItems = document.getElementById('cart-items'); const cartTotal = document.getElementById('cart-total'); if(!cartItems) return; cartItems.innerHTML=''; let total=0; cart.forEach((item,index)=>{total+=item.price*item.quantity; const div=document.createElement('div'); div.className='cart-item'; div.innerHTML=`${item.name} x${item.quantity} - Rs. ${item.price*item.quantity} <button onclick="removeFromCart(${index})">Remove</button>`; cartItems.appendChild(div);}); if(cartTotal) cartTotal.innerText=total;}
+function toggleCart(show=null){ const popup=document.getElementById('cart-popup'); if(!popup) return; if(show!==null) popup.style.display=show?'flex':'none'; else popup.style.display=popup.style.display==='flex'?'none':'flex';}
+function checkout(){ if(cart.length===0){ alert('Cart is empty!'); return;} alert('Proceeding to Buy Now with total Rs. '+document.getElementById('cart-total').innerText);}
+document.addEventListener('DOMContentLoaded', renderCart);
+</script>
+
+<script src="templatemo-nexus-scripts.js"></script>
+</body>
+</html>

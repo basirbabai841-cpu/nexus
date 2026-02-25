@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfume Gallery - NexusScent</title>
+    <link href="templatemo-nexus-style.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        /* Gallery Cards */
+        .features-grid { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; margin-top: 40px; }
+        .feature-card { background: #111; color: #fff; padding: 20px; border-radius: 15px; width: 300px; text-align: center; transition: 0.3s; border: 1px solid transparent; cursor: pointer; }
+        .feature-card:hover { transform: translateY(-5px); border: 1px solid #00ffcc; }
+        
+        .feature-card a { text-decoration: none; color: inherit; pointer-events: none; }
+        
+        .feature-card img { width: 100%; height: 250px; object-fit: cover; border-radius: 10px; margin-bottom: 15px; display: block; }
+        .perfume-price { color: #00ffcc; font-weight: bold; font-size: 1.2rem; margin: 10px 0; }
+
+        /* Floating Cart Icon */
+        #cart-icon { position: fixed; bottom: 30px; right: 30px; background: #00ffcc; color: #111; width: 60px; height: 60px; border-radius: 50%; display: flex; justify-content: center; align-items: center; cursor: pointer; font-size: 1.5rem; z-index: 9999; box-shadow: 0 0 15px rgba(0,255,204,0.7); }
+
+        /* Cart Popup */
+        #cart-popup { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 9998; justify-content: center; align-items: center; }
+        #cart-content { background: #111; color: #fff; padding: 30px; border-radius: 15px; width: 90%; max-width: 500px; max-height: 90%; overflow-y: auto; position: relative; border: 1px solid #333; }
+        #cart-content h3 { margin-top: 0; text-align: center; color: #00ffcc; }
+        .cart-item { display: flex; justify-content: space-between; margin: 10px 0; align-items: center; padding-bottom: 10px; border-bottom: 1px solid #333; }
+        .cart-item button { background: #ff4444; color: #fff; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer; }
+        .cart-buttons { display: flex; justify-content: space-between; margin-top: 20px; }
+        .cart-buttons button { background: #00ffcc; color: #111; border: none; padding: 10px 15px; border-radius: 10px; cursor: pointer; font-weight: bold; }
+
+        /* WhatsApp Floating Button */
+        .whatsapp-float{ position:fixed; width:60px; height:60px; bottom:20px; left:20px; background-color:#25D366; color:#FFF; border-radius:50px; text-align:center; font-size:30px; box-shadow:2px 2px 3px #999; z-index:100; }
+        .whatsapp-float i{ margin-top:16px; }
+        
+        .btn-secondary { background: transparent; color: #00ffcc; border: 1px solid #00ffcc; padding: 10px 20px; border-radius: 5px; cursor: pointer; transition: 0.3s; width: 100%; }
+        .btn-secondary:hover { background: #00ffcc; color: #000; }
+    </style>
+</head>
+<body>
+
+<a href="https://wa.me/923098741371" class="whatsapp-float" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<nav>
+    <div class="nav-container">
+        <a href="index.html" class="logo">Nexus<span>Scent</span></a>
+        <ul class="nav-links">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="gallery.html" class="active">Perfume Gallery</a></li>
+            <li><a href="stats.html">Market Stats</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<section style="padding: 100px 0;">
+    <div class="features-container">
+        <div class="section-header" style="text-align:center; margin-bottom: 40px;">
+            <h2 class="section-title" style="color:#00ffcc; font-size: 2.5rem;">Nexus_Scent</h2>
+            <p class="section-subtitle" style="color:#adb5bd;">Click any product to add to cart</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card" onclick="addToCart('Sapphire', 7000)">
+                <img src="sapphire1.jpg" alt="Sapphire">
+                <h3>Sapphire</h3>
+                <p>Ahmed Al Maghribi Sapphire 100ml</p>
+                <div class="perfume-price">Rs. 7,000</div>
+                <button class="btn-secondary">Add to Cart</button>
+            </div>
+
+            <div class="feature-card" onclick="addToCart('Deep Blue', 2000)">
+                <img src="deep blue.jpg" alt="Deep Blue">
+                <h3>Deep blue</h3>
+                <p>Wave of arctic freshness.</p>
+                <div class="perfume-price">Rs. 2,000</div>
+                <button class="btn-secondary">Add to Cart</button>
+            </div>
+
+            <div class="feature-card" onclick="addToCart('Deep Black', 2000)">
+                <img src="deep black.jpg" alt="Deep Black">
+                <h3>Deep Black</h3>
+                <p>Deep Black Perfume 75ML</p>
+                <div class="perfume-price">Rs. 2,000</div>
+                <button class="btn-secondary">Add to Cart</button>
+            </div>
+
+            <div class="feature-card" onclick="addToCart('Ameer Al Oud', 5000)">
+                <img src="ameer al oud.jpg" alt="Ameer Al Oud">
+                <h3>Ameer Al Oud</h3>
+                <div class="perfume-price">Rs. 5,000</div>
+                <button class="btn-secondary">Add to Cart</button>
+            </div>
+
+            <div class="feature-card" onclick="addToCart('Marj', 14200)">
+                <img src="Marj-Perfume..jpg" alt="Marj">
+                <h3>Marj</h3>
+                <div class="perfume-price">Rs. 14,200</div>
+                <button class="btn-secondary">Add to Cart</button>
+            </div>
+
+            <div class="feature-card" onclick="addToCart('Oud Roses', 9400)">
+                <img src="oud roses.jpg" alt="Oud Roses">
+                <h3>Oud Roses</h3>
+                <div class="perfume-price">Rs. 9,400</div>
+                <button class="btn-secondary">Add to Cart</button>
+            </div>
+
+            <div class="feature-card" onclick="addToCart('Bin Sheikh', 14500)">
+                <img src="bin sheikh.jpg" alt="Bin Sheikh">
+                <h3>Bin Sheikh</h3>
+                <div class="perfume-price">Rs. 14,500</div>
+                <button class="btn-secondary">Add to Cart</button>
+            </div>
+
+            <div class="feature-card" onclick="addToCart('Bin Ameer', 5500)">
+                <img src="bin ameer ahmed al maghribi.webp" alt="bin ameer">
+                <h3>Ameer Ahmed Al Maghribi</h3>
+                <div class="perfume-price">Rs. 5,500</div>
+                <button class="btn-secondary">Add to Cart</button>
+            </div>
+
+            <div class="feature-card" onclick="addToCart('Tif Tif', 9700)">
+                <img src="test.jpg" alt="tif tif">
+                <h3>Tif TiF Edp Ahmed almaghribi</h3>
+                <div class="perfume-price">Rs. 9,700</div>
+                <button class="btn-secondary">Add to Cart</button>
+            </div>
+
+            <div class="feature-card" onclick="addToCart('Niswah', 9700)">
+                <img src="niswah-ahmed-al-maghribi.jpg" alt="niswah">
+                <h3>Niswah Ahmed almaghribi</h3>
+                <div class="perfume-price">Rs. 9,700</div>
+                <button class="btn-secondary">Add to Cart</button>
+            </div>
+
+            <div class="feature-card" onclick="addToCart('Thomas Kosmala No.12', 4700)">
+                <img src="Thomas_Kosmala_No.9_.webp" alt="thomas kosmala">
+                <h3>Thomas Kosmala no.9 </h3>
+                <div class="perfume-price">Rs. 4,700</div>
+                <button class="btn-secondary">Add to Cart</button>
+            </div>
+
+            <div class="feature-card" onclick="addToCart('Lattafa Perfume', 7500)">
+                <img src="lattafa ammer al oud.jpg" alt="lattafa">
+                <h3>Lattafa  ameer al oud Perfume</h3>
+                <div class="perfume-price">Rs. 7,500</div>
+                <button class="btn-secondary">Add to Cart</button>
+            </div>
+
+            <div class="feature-card" onclick="addToCart('Armaf Dubai Chocolate', 7500)">
+                <img src="armaf dubai chocolate perfume.webp" alt="armaf chocolate">
+                <h3>Armaf Dubai Chocolate</h3>
+                <div class="perfume-price">Rs. 7,500</div>
+                <button class="btn-secondary">Add to Cart</button>
+            </div>
+
+            <div class="feature-card" onclick="addToCart('Reef 33', 3500)">
+                <img src="reef33.jpg" alt="reef 33">
+                <h3>Reef 33</h3>
+                <div class="perfume-price">Rs. 3,500</div>
+                <button class="btn-secondary">Add to Cart</button>
+            </div>
+
+            <div class="feature-card" onclick="addToCart('Ameer Intense', 5500)">
+                <img src="lattafa asad.webp" alt="ameer intense">
+                <h3>Lattafa Asad</h3>
+                <div class="perfume-price">Rs. 5,500</div>
+                <button class="btn-secondary">Add to Cart</button>
+            </div>
+
+            <div class="feature-card" onclick="addToCart('Blue Oud', 5500)">
+                <img src="bloue oud.jpg" alt="blue oud">
+                <h3>Blue Oud</h3>
+                <div class="perfume-price">Rs. 5,500</div>
+                <button class="btn-secondary">Add to Cart</button>
+            </div>
+
+            <div class="feature-card" onclick="addToCart('Cherry by Ahmed', 5500)">
+                <img src="cherry by ahmed.jpg" alt="cherry ahmed">
+                <h3>Cherry by Ahmed</h3>
+                <div class="perfume-price">Rs. 5,500</div>
+                <button class="btn-secondary">Add to Cart</button>
+            </div>
+
+            <div class="feature-card" onclick="addToCart('Lattafa Nebra', 5500)">
+                <img src="latafa nebras.jpg" alt="nebra">
+                <h3>Lattafa Nebra</h3>
+                <div class="perfume-price">Rs. 5,500</div>
+                <button class="btn-secondary">Add to Cart</button>
+            </div>
+
+            <div class="feature-card" onclick="addToCart('Afnan 9pm', 5500)">
+                <img src="afnan 9pm.jpg" alt="afnan 9pm">
+                <h3>Afnan 9pm</h3>
+                <div class="perfume-price">Rs. 5,500</div>
+                <button class="btn-secondary">Add to Cart</button>
+            </div>
+
+            <div class="feature-card" onclick="addToCart('Lattafa Atlas', 5500)">
+                <img src="latafa atlas.jpg" alt="atlas">
+                <h3>Lattafa Atlas</h3>
+                <div class="perfume-price">Rs. 5,500</div>
+                <button class="btn-secondary">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div id="cart-icon" onclick="toggleCart()"><i class="fas fa-shopping-cart"></i></div>
+<div id="cart-popup">
+    <div id="cart-content">
+        <h3>Your Shopping Cart</h3>
+        <div id="cart-items"></div>
+        <div style="margin-top:15px;font-weight:bold; text-align:right;">Total: Rs. <span id="cart-total">0</span></div>
+        <div class="cart-buttons">
+            <button onclick="checkout()">Buy Now</button>
+            <button onclick="toggleCart()" style="background:#444; color:#fff;">Close</button>
+        </div>
+    </div>
+</div>
+
+<script>
+// --- CORE LOGIC ---
+let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+function addToCart(name, price){
+    let item = cart.find(i => i.name === name);
+    if(item) {
+        item.quantity++;
+    } else {
+        cart.push({name, price, quantity: 1});
+    }
+    localStorage.setItem('cart', JSON.stringify(cart));
+    renderCart();
+    toggleCart(true); 
+}
+
+function removeFromCart(index){
+    cart.splice(index, 1);
+    localStorage.setItem('cart', JSON.stringify(cart));
+    renderCart();
+}
+
+function renderCart(){
+    const cartItems = document.getElementById('cart-items');
+    const cartTotal = document.getElementById('cart-total');
+    if(!cartItems) return;
+    cartItems.innerHTML = '';
+    let total = 0;
+    cart.forEach((item, index) => {
+        total += item.price * item.quantity;
+        const div = document.createElement('div');
+        div.className = 'cart-item';
+        div.innerHTML = `
+            <span>${item.name} x${item.quantity}</span>
+            <span>Rs. ${item.price * item.quantity} 
+            <button onclick="removeFromCart(${index})">×</button></span>
+        `;
+        cartItems.appendChild(div);
+    });
+    if(cartTotal) cartTotal.innerText = total.toLocaleString();
+}
+
+function toggleCart(show = null){
+    const popup = document.getElementById('cart-popup');
+    if(!popup) return;
+    if(show !== null) {
+        popup.style.display = show ? 'flex' : 'none';
+    } else {
+        popup.style.display = (popup.style.display === 'flex') ? 'none' : 'flex';
+    }
+}
+
+function checkout(){
+    if(cart.length === 0) return alert('Cart is empty!');
+    let customerName = prompt("Enter your Full Name:");
+    if(!customerName) return;
+    let customerPhone = prompt("Enter your Phone Number:");
+    if(!customerPhone) return;
+    let customerAddress = prompt("Enter your Full Address:");
+    if(!customerAddress) return;
+
+    let message = "🛒 *New Order - Nexus Scent* %0A%0A";
+    cart.forEach(item => {
+        message += "📦 " + item.name + " x" + item.quantity + 
+        " = Rs. " + (item.price * item.quantity) + "%0A";
+    });
+
+    message += "%0A💰 *Total: Rs. " + 
+    document.getElementById('cart-total').innerText + "*%0A%0A";
+    message += "👤 Name: " + customerName + "%0A";
+    message += "📞 Phone: " + customerPhone + "%0A";
+    message += "🏠 Address: " + customerAddress;
+
+    window.open("https://wa.me/923098741371?text=" + message, "_blank");
+
+    // SUCCESS NOTIFICATION ADDED HERE
+    alert("✅ Success! Your order details have been prepared for WhatsApp.");
+
+    cart = [];
+    localStorage.removeItem('cart');
+    renderCart();
+    toggleCart(false);
+}
+
+// --- AUTO FIX FOR IMAGE FILES WITH SPACES ---
+document.addEventListener('DOMContentLoaded', () => {
+    renderCart();
+
+    const images = document.querySelectorAll('.feature-card img');
+
+    images.forEach(img => {
+        const originalSrc = img.getAttribute('src');
+
+        // Automatically fix spaces and special characters
+        img.src = encodeURI(originalSrc);
+
+        img.onerror = function() {
+            console.error("FAILED TO LOAD IMAGE:", img.src);
+            img.style.border = "2px solid red";
+        };
+    });
+});
+</script>
+
+</body>
+</html>
